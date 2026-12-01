@@ -1,13 +1,19 @@
 # La Patadita de la Suerte — Misión Aguinaldos
 
-Juego web 2D pixel art. Un solo archivo: `index.html` (HTML + CSS + JS, Canvas 2D, Web Audio). No usa backend ni dependencias.
+Juego web 2D de Tropicana con Jorge Barón: 5 pisos (memoria, atrapar regalos, velitas, laberinto distinto en cada partida y preguntas) y final en la tarima. Sin frameworks ni compilación.
+
+| Archivo | Para qué |
+|---|---|
+| `index.html` | Juego (Canvas 2D), registro, radio en vivo, resultados y encuesta |
+| `engine.js` | Motor determinista compartido con el servidor: genera cada partida desde una semilla y recalcula el puntaje |
+| `config.js` | Lo único que cambia por ambiente: API, señal de radio, textos legales, Turnstile |
+| `tests/engine.test.cjs` | `node tests/engine.test.cjs` |
+| `INTEGRACION.md` | Contrato con PRISA Audience y pendientes antes de datos reales |
 
 ## Ejecutar
-- **Local:** abrir `index.html` con doble clic en Chrome, Edge, Safari o Firefox.
-- **Web:** activar GitHub Pages en *Settings → Pages → Deploy from a branch*, elegir la rama y la carpeta `/ (root)`.
+- **Local:** abrir `index.html` en el navegador (modo práctica).
+- **Web:** GitHub Pages (*Settings → Pages → Deploy from a branch*, carpeta `/ (root)`) o el dominio definitivo.
 
-## Recursos
-- Logotipo: `assets/logo-tropicana-amarillo.png` (versión amarilla sobre rojo).
-- Sprite de Jorge Barón dibujado en código a partir de la fotografía de referencia (traje y camisa blancos de cuello mao, cabello plateado peinado hacia atrás, gran sonrisa, puño en alto).
+Sin `config.js` completo el juego corre en **modo práctica**: solo alias, no envía datos ni participa por el premio. La cédula y el celular nunca se guardan en el navegador.
 
-Controles: ratón/táctil, flechas o WASD. Toda la música es original y se genera con Web Audio. El alias y los resultados se guardan solo en `localStorage`.
+Logotipo oficial en `assets/logo-tropicana-amarillo.png`. Música de fondo: señal en vivo de Tropicana (`RADIO_URL`); los efectos se generan con Web Audio.
